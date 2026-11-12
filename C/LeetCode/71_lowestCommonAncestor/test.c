@@ -6,12 +6,12 @@
 struct TreeNode
 {
 	int val;
-	struct TreeNode* left;
-	struct TreeNode* right;
+	struct TreeNode *left;
+	struct TreeNode *right;
 };
 
 // 自顶而下会超时
-//bool isInLeft(struct TreeNode* root, struct TreeNode* target)
+// bool isInLeft(struct TreeNode* root, struct TreeNode* target)
 //{
 //	if (root == NULL)
 //	{
@@ -28,7 +28,7 @@ struct TreeNode
 //	}
 //}
 //
-//bool isInRight(struct TreeNode* root, struct TreeNode* target)
+// bool isInRight(struct TreeNode* root, struct TreeNode* target)
 //{
 //	if (root == NULL)
 //	{
@@ -45,7 +45,7 @@ struct TreeNode
 //	}
 //}
 //
-//struct TreeNode* lowestCommonAncestor(struct TreeNode* root, struct TreeNode* p, struct TreeNode* q)
+// struct TreeNode* lowestCommonAncestor(struct TreeNode* root, struct TreeNode* p, struct TreeNode* q)
 //{
 //	while (root != NULL)
 //	{
@@ -70,20 +70,19 @@ struct TreeNode
 //	return NULL;
 //}
 
-
-//优化做法，自底而上
-struct TreeNode* lowestCommonAncestor(struct TreeNode* root, struct TreeNode* p, struct TreeNode* q)
+// 优化做法，自底而上
+struct TreeNode *lowestCommonAncestor(struct TreeNode *root, struct TreeNode *p, struct TreeNode *q)
 {
 	if (root == NULL || root == p || root == q)
 	{
 		return root;
 	}
 
-	//分别去左子树和右子树找
-	struct TreeNode* left_result = lowestCommonAncestor(root->left, p, q);
-	struct TreeNode* right_result = lowestCommonAncestor(root->right, p, q);
+	// 分别去左子树和右子树找
+	struct TreeNode *left_result = lowestCommonAncestor(root->left, p, q);
+	struct TreeNode *right_result = lowestCommonAncestor(root->right, p, q);
 
-	if(left_result != NULL && right_result != NULL)
+	if (left_result != NULL && right_result != NULL)
 	{
 		return root;
 	}
@@ -99,5 +98,4 @@ struct TreeNode* lowestCommonAncestor(struct TreeNode* root, struct TreeNode* p,
 	{
 		return NULL;
 	}
-
 }
