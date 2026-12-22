@@ -13,31 +13,6 @@ main
 test
 *.exe
 
-# ==========================================
-# CS:APP 专属 Lab 编译工具与二进制产物
-# ==========================================
-# Data Lab
-dlc
-btest
-fshow
-ishow
-
-# Bomb / Attack Lab
-bomb
-ctarget
-rtarget
-hex2raw
-
-# Cache Lab
-csim-ref
-test-csim
-test-trans
-
-# Shell / Malloc / Proxy Lab
-tsh
-mdriver
-proxy
-
 # 实验原始压缩包与临时数据
 *.tar
 *.tar.gz
