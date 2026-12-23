@@ -46,10 +46,7 @@ ListNode *getFirstPublicNode(ListNode *headA, ListNode *headB)
         headA = headA->next;
         headB = headB->next;
     }
-    if (headA == NULL)
-    {
-        return NULL;
-    }
+    return NULL;
 }
 
 int main()
