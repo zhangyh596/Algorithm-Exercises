@@ -21,4 +21,18 @@ using namespace std;
 
 void query(string A[], int n, string B[], int m)
 {
+    unordered_set<string> dict;
+
+    for (int j = 0; j < n; ++j)
+    {
+        dict.insert(A[j]);
+    }
+
+    for (int i = 0; i < m; ++i)
+    {
+        if (dict.count(B[i]))
+        {
+            cout << B[i] << endl;
+        }
+    }
 }
